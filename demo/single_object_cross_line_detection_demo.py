@@ -19,11 +19,31 @@ output_path = "PATH_TO_OUTPUT_VIDEO"
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # You can use 'XVID' or 'mp4v' depending on your platform
 out = cv2.VideoWriter(output_path, fourcc, fps, (frame_width, frame_height))
 
-# 指定越线检测的两个点
-# 这两个点构成一条直线
-# 图像坐标系：左上角为 (0, 0)，x 向右，y 向下
-line_start = (int(frame_width / 2), int(50))
-line_end = (int(frame_width / 2), int(frame_height - 50))
+# 计数线的两个端点（将在首次运行时通过鼠标点击设置）
+line_points = []  # 用于临时存储两次点击的坐标
+
+def mouse_callback(event, x, y, flags, param):
+    """鼠标回调函数，用于通过点击来设置计数线的两个端点"""
+    if event == cv2.EVENT_LBUTTONDOWN:
+        if len(line_points) < 2:
+            line_points.append((x, y))
+            # 点击时在控制台输出坐标
+            point_name = "起点" if len(line_points) == 1 else "终点"
+            print(f"计数线{point_name}: ({x}, {y})")
+
+# 创建窗口并设置鼠标回调
+cv2.namedWindow("YOLOv26n Tracking")
+cv2.setMouseCallback("YOLOv26n Tracking", mouse_callback)
+
+# 默认使用垂直中线作为计数线
+line_start = (frame_width // 2, 50)
+line_end = (frame_width // 2, frame_height - 50)
+
+print("=== 操作说明 ===")
+print("鼠标点击两个点来设置计数线")
+print("按 'r' 重置计数线为默认位置")
+print("按 's' 打印当前计数线坐标")
+print("按 'q' 退出程序")
 
 # 指定要统计的类别 ID
 # COCO 预训练模型中：
@@ -161,9 +181,26 @@ while cap.isOpened():
 
     frame = cv2.resize(frame, (640, 480))
 
+    # 重新计算计数线坐标（基于当前帧的实际尺寸）
+    current_height, current_width = frame.shape[:2]
+    line_start_current = (current_width // 2, 50)
+    line_end_current = (current_width // 2, current_height - 50)
+
+    # 如果通过鼠标点击设置了新的计数线，使用新坐标
+    if len(line_points) == 2:
+        line_start_current = line_points[0]
+        line_end_current = line_points[1]
+    else:
+        current_height, current_width = frame.shape[:2]
+        line_start_current = (current_width // 2, 50)
+        line_end_current = (current_width // 2, current_height - 50)
+
     # Run YOLO inference on the frame
     results = model.track(frame,  persist=True)
     result = results[0]
+
+    # Visualize the results on the frame
+    annotated_frame = result.plot()
 
     # 清除这一帧的所有数据
     now_detections.clear()
@@ -223,16 +260,12 @@ while cap.isOpened():
     # 保存当前帧的目标数据
     last_detections = now_detections.copy()
 
-    # Visualize the results on the frame
-    annotated_frame = result.plot()
+    # 绘制计数线（绿色）和鼠标点击点（红色圆圈）
+    cv2.line(annotated_frame, line_start_current, line_end_current, (0, 255, 0), 2)
 
-    # 重新计算计数线坐标（基于当前帧的实际尺寸）
-    current_height, current_width = annotated_frame.shape[:2]
-    line_start_current = (current_width // 2, 50)
-    line_end_current = (current_width // 2, current_height - 50)
-
-    # 绘制记数线
-    cv2.line(annotated_frame, line_start_current, line_end_current, (0, 255, 0), 2)  # Draw the counting line
+    # 如果有鼠标点击点，画出来
+    for pt in line_points:
+        cv2.circle(annotated_frame, pt, 5, (0, 255, 255), -1)
 
     # 绘制count
     cv2.putText(annotated_frame,
@@ -263,21 +296,38 @@ while cap.isOpened():
 
     cv2.imshow("YOLOv26n Tracking", cv2.resize(annotated_frame, (640, 480)))
 
+    # Write the annotated frame to the output video file
+    # out.write(annotated_frame)
+
     # key = cv2.waitKey(1) & 0xFF
     # if(key == ord('q')):
     #     break
 
     # 阻塞等待按键，按空格继续，按 q 退出
-    key = cv2.waitKey(0) & 0xFF
 
-    if key == ord('q'):
+    quit_flag = False
+
+    while(True):
+        key = cv2.waitKey(0) & 0xFF
+        if key == ord('q'):
+            quit_flag = True
+            break
+        elif key == ord('r'):
+            # 重置计数线，清除鼠标点击
+            line_points.clear()
+            counted_ids.clear() # 需要同一个id目标测试不同计数线的时候需要重置计数
+            print("计数线已重置为默认位置")
+        elif key == ord('s'):
+            # 打印当前计数线坐标，方便记录
+            if len(line_points) == 2:
+                print(f"当前计数线坐标: line_start = {line_points[0]}, line_end = {line_points[1]}")
+            else:
+                print(f"当前使用默认计数线")
+        else:
+            break
+
+    if quit_flag:
         break
-    elif key != ord(' '):
-        # 如果按的不是空格键，也继续（除了 q）
-        continue
-
-    # Write the annotated frame to the output video file
-    # out.write(annotated_frame)
 
 # Release the video capture and writer objects, and close the display window
 cap.release()
