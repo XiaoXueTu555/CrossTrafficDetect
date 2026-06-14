@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0cdcbd4a-7a1e-49aa-b086-a132200156c2" name="Changes" comment="单物体越线检测测试案例，增加鼠标标定计数线的功能，方便测试">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/single_object_cross_line_detection_demo.py" beforeDir="false" afterPath="$PROJECT_DIR$/demo/single_object_cross_line_detection_demo.py" afterDir="false" />
-    </list>
+    <list default="true" id="0cdcbd4a-7a1e-49aa-b086-a132200156c2" name="Changes" comment="单物体越线检测测试案例，增加鼠标标定计数线的功能，方便测试" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
