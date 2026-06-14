@@ -31,11 +31,16 @@ def build_counting_lines():
     return lines
 
 
-def parse_yolo_result_to_detections(result):
+def parse_yolo_result_to_detections(result, roi_offset=None):
     """
     将 YOLO tracking 的结果转换成项目内部统一使用的 Detection 列表。
 
     这里只保留 config.TARGET_CLASS_IDS 中指定的类别。
+
+    参数：
+        roi_offset:
+            如果使用了 ROI 裁剪，传入 (x1, y1) 偏移量，
+            将检测结果坐标映射回原图坐标系。
     """
 
     detections = []
@@ -66,6 +71,12 @@ def parse_yolo_result_to_detections(result):
         # 只统计指定类别
         if class_id not in config.TARGET_CLASS_IDS:
             continue
+
+        if roi_offset is not None:
+            x1 += roi_offset[0]
+            y1 += roi_offset[1]
+            x2 += roi_offset[0]
+            y2 += roi_offset[1]
 
         det = Detection.from_xyxy(
             track_id=track_id,
@@ -106,6 +117,17 @@ def main():
         fps = 30
 
     print(f"视频尺寸: {frame_width}x{frame_height}, FPS: {fps}")
+
+    roi_offset = None
+    roi_rect = None
+
+    if config.ROI is not None:
+        roi_x1, roi_y1, roi_x2, roi_y2 = config.ROI
+        roi_rect = (roi_x1, roi_y1, roi_x2, roi_y2)
+        roi_offset = (roi_x1, roi_y1)
+        print(f"ROI 区域: ({roi_x1}, {roi_y1}) -> ({roi_x2}, {roi_y2})")
+    else:
+        print("未配置 ROI，使用完整画面")
 
     out = None
 
@@ -153,6 +175,10 @@ def main():
 
     frame_index = 0
 
+    if config.BENCHMARK_TOTAL_TIME:
+        import time
+        total_start_time = time.time()
+
     while cap.isOpened():
         success, frame = cap.read()
 
@@ -168,20 +194,25 @@ def main():
         if timestamp <= 0:
             timestamp = frame_index / fps
 
+        # 如果配置了 ROI，裁剪帧后送入 YOLO
+        if roi_rect is not None:
+            roi_x1, roi_y1, roi_x2, roi_y2 = roi_rect
+            inference_frame = frame[roi_y1:roi_y2, roi_x1:roi_x2]
+        else:
+            inference_frame = frame
+
         # YOLO tracking
         results = model.track(
-            frame,
+            inference_frame,
             persist=True,
-            verbose=False,
+            verbose=config.SHOW_INFERENCE_INFO,
+            imgsz = 1024
         )
 
         result = results[0]
 
-        # 使用 YOLO 自带 plot 画检测框
-        annotated_frame = result.plot()
-
-        # 转换 YOLO 结果为 Detection 列表
-        detections = parse_yolo_result_to_detections(result)
+        # 转换 YOLO 结果为 Detection 列表（坐标已映射回原图）
+        detections = parse_yolo_result_to_detections(result, roi_offset=roi_offset)
 
         # 更新计数器
         new_events = traffic_counter.update(
@@ -199,46 +230,62 @@ def main():
                 f"center={event.center}"
             )
 
-        total_counts = traffic_counter.get_total_counts()
-        recent_counts = traffic_counter.get_recent_counts()
-        recent_events = traffic_counter.get_recent_events()
+        # 只在需要显示或保存时才做绘制
+        need_visualize = config.SHOW_WINDOW or config.SAVE_VIDEO
 
-        # 统一绘制
-        draw_all(
-            frame=annotated_frame,
-            counting_lines=counting_lines,
-            detections=detections,
-            total_counts=total_counts,
-            recent_counts=recent_counts,
-            new_events=new_events,
-            recent_events=recent_events,
-            show_debug=True,
-        )
+        if need_visualize:
+            if roi_rect is not None:
+                annotated_roi = result.plot()
+                annotated_frame = frame.copy()
+                roi_x1, roi_y1, roi_x2, roi_y2 = roi_rect
+                annotated_frame[roi_y1:roi_y2, roi_x1:roi_x2] = annotated_roi
+            else:
+                annotated_frame = result.plot()
 
-        # 显示画面
+            total_counts = traffic_counter.get_total_counts()
+            recent_counts = traffic_counter.get_recent_counts()
+            recent_events = traffic_counter.get_recent_events()
+
+            draw_all(
+                frame=annotated_frame,
+                counting_lines=counting_lines,
+                detections=detections,
+                total_counts=total_counts,
+                recent_counts=recent_counts,
+                new_events=new_events,
+                recent_events=recent_events,
+                show_center=config.SHOW_CENTER,
+                show_id=config.SHOW_TRACK_ID,
+                show_side=config.SHOW_SIDE,
+                roi_rect=roi_rect,
+                event_keep_seconds=config.EVENT_KEEP_SECONDS,
+            )
+
+            # 显示画面
+            if config.SHOW_WINDOW:
+                cv2.imshow(config.WINDOW_NAME, annotated_frame)
+
+            # 保存视频
+            if out is not None:
+                out.write(annotated_frame)
+
+        # 按键处理（只在显示窗口时才有意义）
         if config.SHOW_WINDOW:
-            cv2.imshow(config.WINDOW_NAME, cv2.resize(annotated_frame, (640, 480)))
+            key = cv2.waitKey(1) & 0xFF
 
-        # 保存视频
-        if out is not None:
-            out.write(annotated_frame)
+            if key == ord("q"):
+                print("用户退出")
+                break
 
-        # 按键处理
-        key = cv2.waitKey(0) & 0xFF
+            elif key == ord("r"):
+                traffic_counter.reset_counts()
+                traffic_counter.reset_tracking_state()
+                print("计数器已重置")
 
-        if key == ord("q"):
-            print("用户退出")
-            break
-
-        elif key == ord("r"):
-            traffic_counter.reset_counts()
-            traffic_counter.reset_tracking_state()
-            print("计数器已重置")
-
-        elif key == ord("p"):
-            print("当前累计计数:", traffic_counter.get_total_counts())
-            print("最近计数:", traffic_counter.get_recent_counts())
-            print("最近事件数量:", len(traffic_counter.get_recent_events()))
+            elif key == ord("p"):
+                print("当前累计计数:", traffic_counter.get_total_counts())
+                print("最近计数:", traffic_counter.get_recent_counts())
+                print("最近事件数量:", len(traffic_counter.get_recent_events()))
 
     cap.release()
 
@@ -247,6 +294,10 @@ def main():
 
     if config.SHOW_WINDOW:
         cv2.destroyAllWindows()
+
+    if config.BENCHMARK_TOTAL_TIME:
+        total_elapsed = time.time() - total_start_time
+        print(f"总耗时: {total_elapsed:.2f}s, 共 {frame_index} 帧, 平均 {frame_index / total_elapsed:.1f} FPS")
 
     print("处理完成")
     print("最终累计计数:", traffic_counter.get_total_counts())

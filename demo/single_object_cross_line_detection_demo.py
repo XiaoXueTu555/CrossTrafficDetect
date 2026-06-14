@@ -3,7 +3,7 @@ from cv2 import FONT_HERSHEY_SIMPLEX
 from ultralytics import YOLO
 
 # Load the YOLO model
-model = YOLO("PATH_TO_MODEL_ENGINE")
+model = YOLO("PATH_TO_YOLO_MODEL_PT")
 
 # Open the video file
 video_path = "PATH_TO_INPUT_VIDEO"
@@ -171,6 +171,10 @@ def has_crossed_line(prev_point, curr_point, line_start, line_end):
     return prev_side * curr_side < 0
 
 
+# 定义你的 ROI 坐标
+roi_x1, roi_y1 = 639, 263
+roi_x2, roi_y2 = 1500, 850
+
 # Loop through the video frames
 while cap.isOpened():
     # Read a frame from the video
@@ -179,7 +183,10 @@ while cap.isOpened():
     if not success:
         break
 
-    frame = cv2.resize(frame, (640, 480))
+    # frame = cv2.resize(frame, (640, 480))
+
+    # 裁剪 ROI
+    roi_frame = frame[roi_y1:roi_y2, roi_x1:roi_x2]
 
     # 重新计算计数线坐标（基于当前帧的实际尺寸）
     current_height, current_width = frame.shape[:2]
@@ -196,11 +203,52 @@ while cap.isOpened():
         line_end_current = (current_width // 2, current_height - 50)
 
     # Run YOLO inference on the frame
-    results = model.track(frame,  persist=True)
+    results = model.track(roi_frame, persist=True, imgsz=1024)
     result = results[0]
 
     # Visualize the results on the frame
     annotated_frame = result.plot()
+
+    if result.boxes is None or result.boxes.xyxy is None or len(result.boxes.xyxy) == 0 or result.boxes.id is None:
+        # 绘制计数线（绿色）和鼠标点击点（红色圆圈）
+        cv2.line(annotated_frame, line_start_current, line_end_current, (0, 255, 0), 2)
+
+        # 如果有鼠标点击点，画出来
+        for pt in line_points:
+            cv2.circle(annotated_frame, pt, 5, (0, 255, 255), -1)
+
+        # 绘制count
+        cv2.putText(annotated_frame,
+                    f"Count: {count}",
+                    (10, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1,
+                    (0, 0, 255),
+                    2
+                    )
+        cv2.imshow("YOLOv26n Tracking", annotated_frame)
+
+        while (True):
+            key = cv2.waitKey(0) & 0xFF
+            if key == ord('q'):
+                quit_flag = True
+                break
+            elif key == ord('r'):
+                # 重置计数线，清除鼠标点击
+                line_points.clear()
+                counted_ids.clear()  # 需要同一个id目标测试不同计数线的时候需要重置计数
+                print("计数线已重置为默认位置")
+            elif key == ord('s'):
+                # 打印当前计数线坐标，方便记录
+                if len(line_points) == 2:
+                    print(f"[ROI坐标系] 计数线坐标: line_start = {line_points[0]}, line_end = {line_points[1]}")
+                    mapped_start = (line_points[0][0] + roi_x1, line_points[0][1] + roi_y1)
+                    mapped_end = (line_points[1][0] + roi_x1, line_points[1][1] + roi_y1)
+                    print(f"[原图坐标系] 计数线坐标: line_start = {mapped_start}, line_end = {mapped_end}")
+                else:
+                    print(f"当前使用默认计数线")
+            else:
+                break
 
     # 清除这一帧的所有数据
     now_detections.clear()
@@ -219,7 +267,7 @@ while cap.isOpened():
         conf = confs[i]
 
         # 只保存person的目标数据
-        if class_id != 0:
+        if class_id != 2:
             continue
 
         # 计算目标的目标边界框的中心点
@@ -239,7 +287,7 @@ while cap.isOpened():
         # 跳过没有 ID 的目标
         if track_id not in last_detections or \
                 track_id in counted_ids or \
-                now_detections[track_id]['class_id'] != 0:
+                now_detections[track_id]['class_id'] != 2:
             continue
         # 获取目标在当前帧和上一帧的坐标
         prev_detection = last_detections[track_id]
@@ -294,7 +342,7 @@ while cap.isOpened():
                     (255, 255, 0),
                     1)
 
-    cv2.imshow("YOLOv26n Tracking", cv2.resize(annotated_frame, (640, 480)))
+    cv2.imshow("YOLOv26n Tracking", annotated_frame)
 
     # Write the annotated frame to the output video file
     # out.write(annotated_frame)
@@ -320,7 +368,10 @@ while cap.isOpened():
         elif key == ord('s'):
             # 打印当前计数线坐标，方便记录
             if len(line_points) == 2:
-                print(f"当前计数线坐标: line_start = {line_points[0]}, line_end = {line_points[1]}")
+                print(f"[ROI坐标系] 计数线坐标: line_start = {line_points[0]}, line_end = {line_points[1]}")
+                mapped_start = (line_points[0][0] + roi_x1, line_points[0][1] + roi_y1)
+                mapped_end = (line_points[1][0] + roi_x1, line_points[1][1] + roi_y1)
+                print(f"[原图坐标系] 计数线坐标: line_start = {mapped_start}, line_end = {mapped_end}")
             else:
                 print(f"当前使用默认计数线")
         else:

@@ -1,6 +1,6 @@
 # drawer.py
 
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 
 import cv2
 
@@ -57,15 +57,18 @@ def draw_counts(
     frame,
     total_counts: Dict[str, int],
     recent_counts: Dict[str, int],
+    event_keep_seconds: float = 60.0,
 ) -> None:
     """
-    绘制累计计数和最近 60 秒计数。
+    绘制累计计数和最近 N 秒计数。
     """
     ns_total = total_counts.get("north_south", 0)
     ew_total = total_counts.get("east_west", 0)
 
     ns_recent = recent_counts.get("north_south", 0)
     ew_recent = recent_counts.get("east_west", 0)
+
+    recent_label = f"Recent{int(event_keep_seconds)}"
 
     cv2.putText(
         frame,
@@ -89,7 +92,7 @@ def draw_counts(
 
     cv2.putText(
         frame,
-        f"Recent60 NS: {ns_recent}",
+        f"{recent_label} NS: {ns_recent}",
         (20, 125),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.8,
@@ -99,7 +102,7 @@ def draw_counts(
 
     cv2.putText(
         frame,
-        f"Recent60 EW: {ew_recent}",
+        f"{recent_label} EW: {ew_recent}",
         (20, 160),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.8,
@@ -112,60 +115,66 @@ def draw_detections_debug(
     frame,
     detections: List[Detection],
     counting_lines: List[CountingLine],
+    show_center: bool = True,
+    show_id: bool = False,
+    show_side: bool = False,
 ) -> None:
     """
     绘制检测目标中心点和调试信息。
 
     这里不画 bbox，因为 YOLO result.plot() 已经画过框了。
     如果你不用 result.plot()，也可以在这里自己画 bbox。
+
+    参数：
+        show_center: 是否绘制中心点
+        show_id: 是否显示 track_id
+        show_side: 是否显示 side 值
     """
 
     for det in detections:
         center = det.center
 
-        # 画中心点
-        cv2.circle(
-            frame,
-            center,
-            3,
-            (0, 0, 255),
-            -1,
-        )
-
-        # 显示 track_id
-        cv2.putText(
-            frame,
-            f"ID:{det.track_id}",
-            (center[0] + 5, center[1] - 5),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.5,
-            (0, 0, 255),
-            1,
-        )
-
-        # 显示相对于每条线的 side 值，调试用
-        # 如果线很多，这里显示可能会比较乱。
-        # 可以根据需要关闭。
-        debug_y = center[1] + 15
-
-        for line in counting_lines:
-            side_value = point_side(
+        if show_center:
+            cv2.circle(
+                frame,
                 center,
-                line.start,
-                line.end,
+                3,
+                (0, 0, 255),
+                -1,
             )
 
+        if show_id:
             cv2.putText(
                 frame,
-                f"{line.line_id}:{side_value:.0f}",
-                (center[0] + 5, debug_y),
+                f"ID:{det.track_id}",
+                (center[0] + 5, center[1] - 5),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.4,
-                (255, 255, 0),
+                0.5,
+                (0, 0, 255),
                 1,
             )
 
-            debug_y += 15
+        if show_side:
+            debug_y = center[1] + 15
+
+            for line in counting_lines:
+                side_value = point_side(
+                    center,
+                    line.start,
+                    line.end,
+                )
+
+                cv2.putText(
+                    frame,
+                    f"{line.line_id}:{side_value:.0f}",
+                    (center[0] + 5, debug_y),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.4,
+                    (255, 255, 0),
+                    1,
+                )
+
+                debug_y += 15
 
 
 def draw_crossing_events(
@@ -259,6 +268,44 @@ def draw_recent_events_list(
         y += 25
 
 
+def draw_roi(
+    frame,
+    roi_rect: Optional[Tuple[int, int, int, int]] = None,
+) -> None:
+    """
+    绘制 ROI 区域边框。
+
+    参数：
+        frame:
+            图像帧。
+
+        roi_rect:
+            ROI 矩形 (x1, y1, x2, y2)，为 None 则不绘制。
+    """
+    if roi_rect is None:
+        return
+
+    x1, y1, x2, y2 = roi_rect
+
+    cv2.rectangle(
+        frame,
+        (x1, y1),
+        (x2, y2),
+        (0, 255, 255),
+        2,
+    )
+
+    cv2.putText(
+        frame,
+        "ROI",
+        (x1, y1 - 10),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.7,
+        (0, 255, 255),
+        2,
+    )
+
+
 def draw_all(
     frame,
     counting_lines: List[CountingLine],
@@ -267,13 +314,22 @@ def draw_all(
     recent_counts: Dict[str, int],
     new_events: List[CrossingEvent],
     recent_events: List[CrossingEvent],
-    show_debug: bool = True,
+    show_center: bool = True,
+    show_id: bool = False,
+    show_side: bool = False,
+    roi_rect: Optional[Tuple[int, int, int, int]] = None,
+    event_keep_seconds: float = 60.0,
 ) -> None:
     """
     统一绘制接口。
 
     main.py 中可以只调用这个函数，避免 main.py 太乱。
     """
+
+    draw_roi(
+        frame=frame,
+        roi_rect=roi_rect,
+    )
 
     draw_counting_lines(
         frame=frame,
@@ -284,6 +340,7 @@ def draw_all(
         frame=frame,
         total_counts=total_counts,
         recent_counts=recent_counts,
+        event_keep_seconds=event_keep_seconds,
     )
 
     draw_crossing_events(
@@ -297,9 +354,11 @@ def draw_all(
         max_show=5,
     )
 
-    if show_debug:
-        draw_detections_debug(
-            frame=frame,
-            detections=detections,
-            counting_lines=counting_lines,
-        )
+    draw_detections_debug(
+        frame=frame,
+        detections=detections,
+        counting_lines=counting_lines,
+        show_center=show_center,
+        show_id=show_id,
+        show_side=show_side,
+    )

@@ -14,22 +14,33 @@
 """
 
 # YOLO TensorRT engine 或 pt 模型路径
-MODEL_PATH = "PATH_TO_MODEL_ENGINE"
+MODEL_PATH = "PATH_TO_USER_HOME/Downloads/yolo26s.engine"
 
 # 输入视频路径
-VIDEO_PATH = "PATH_TO_JETSON_HOME/Videos/Embedded Net DVR_218.22.27.78_20_20161011071726_20161011075238_1477317081790.mp4"
+VIDEO_PATH = "PATH_TO_INPUT_VIDEO"
 
 # 输出视频路径
-OUTPUT_PATH = "PATH_TO_JETSON_HOME/output/IMG_3692_output_intersection.mp4"
+OUTPUT_PATH = "PATH_TO_OUTPUT_VIDEO"
 
 # 窗口名称
 WINDOW_NAME = "Intersection Traffic Counter"
 
 # 是否显示 OpenCV 窗口
-SHOW_WINDOW = True
+SHOW_WINDOW = False
 
 # 是否保存输出视频
 SAVE_VIDEO = False
+
+# 是否在控制台显示 YOLO 每帧推理信息
+SHOW_INFERENCE_INFO = True
+
+# 是否统计整个视频处理的总耗时（从第一帧到最后一帧）
+BENCHMARK_TOTAL_TIME = True
+
+# 调试信息显示控制
+SHOW_CENTER = True
+SHOW_TRACK_ID = False
+SHOW_SIDE = False
 
 # 只统计车辆类别
 # COCO:
@@ -45,10 +56,18 @@ TARGET_CLASS_IDS = {2, 3, 5, 7}
 # TARGET_CLASS_IDS = {0}
 
 # 最近事件保留时间，单位：秒
-EVENT_KEEP_SECONDS = 60.0
+EVENT_KEEP_SECONDS = 120.0
 
 # 点到计数线的有效距离容差，单位：像素
 LINE_TOLERANCE = 50
+
+# ROI（Region of Interest）感兴趣区域配置
+# 设为 None 则不裁剪，使用完整画面
+# 格式：(x1, y1, x2, y2)，其中 (x1, y1) 为左上角，(x2, y2) 为右下角
+# 裁剪后，YOLO 只在 ROI 区域内检测，计数线坐标需基于 ROI 区域设置
+ROI = (639, 263, 1500, 850)
+# ROI 示例：
+# ROI = (639, 263, 1500, 850)
 
 # 计数线配置
 #
@@ -69,29 +88,29 @@ COUNTING_LINES = [
     {
         "line_id": "north_to_south",
         "name": "北往南",
-        "start": (400, 100),
-        "end": (900, 100),
+        "start": (1257, 634),
+        "end": (1084, 755),
         "group": "north_south",
     },
     {
         "line_id": "south_to_north",
         "name": "南往北",
-        "start": (400, 600),
-        "end": (900, 600),
+        "start": (1081, 384),
+        "end": (953, 454),
         "group": "north_south",
     },
     {
         "line_id": "east_to_west",
         "name": "东往西",
-        "start": (900, 150),
-        "end": (900, 650),
+        "start": (796, 555),
+        "end": (903, 645),
         "group": "east_west",
     },
     {
         "line_id": "west_to_east",
         "name": "西往东",
-        "start": (350, 150),
-        "end": (350, 650),
+        "start": (1249, 447),
+        "end": (1370, 525),
         "group": "east_west",
     },
 ]
