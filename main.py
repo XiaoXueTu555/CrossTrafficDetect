@@ -206,7 +206,7 @@ def main():
             inference_frame,
             persist=True,
             verbose=config.SHOW_INFERENCE_INFO,
-            imgsz = 1024
+            imgsz = (640, 864)
         )
 
         result = results[0]

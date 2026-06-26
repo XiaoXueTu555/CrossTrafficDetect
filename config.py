@@ -11,22 +11,30 @@
 5. 计数线配置
 6. 最近事件保留时间
 7. 越线检测容差
+
+所有敏感信息和本地路径统一在 .env 文件中配置。
 """
 
+import os
+from dotenv import load_dotenv
+
+# 加载 .env 文件中的环境变量
+load_dotenv()
+
 # YOLO TensorRT engine 或 pt 模型路径
-MODEL_PATH = "PATH_TO_USER_HOME/Downloads/yolo26s.engine"
+MODEL_PATH = os.getenv("MODEL_PATH")
 
 # 输入视频路径
-VIDEO_PATH = "PATH_TO_INPUT_VIDEO"
+VIDEO_PATH = os.getenv("VIDEO_PATH")
 
 # 输出视频路径
-OUTPUT_PATH = "PATH_TO_OUTPUT_VIDEO"
+OUTPUT_PATH = os.getenv("OUTPUT_PATH")
 
 # 窗口名称
 WINDOW_NAME = "Intersection Traffic Counter"
 
 # 是否显示 OpenCV 窗口
-SHOW_WINDOW = False
+SHOW_WINDOW = True
 
 # 是否保存输出视频
 SAVE_VIDEO = False
@@ -50,10 +58,10 @@ SHOW_SIDE = False
 # 3 = motorcycle
 # 5 = bus
 # 7 = truck
-TARGET_CLASS_IDS = {2, 3, 5, 7}
+# TARGET_CLASS_IDS = {2, 3, 5, 7}
 
 # 如果你暂时还想测试 person，可以改成：
-# TARGET_CLASS_IDS = {0}
+TARGET_CLASS_IDS = {0}
 
 # 最近事件保留时间，单位：秒
 EVENT_KEEP_SECONDS = 120.0
