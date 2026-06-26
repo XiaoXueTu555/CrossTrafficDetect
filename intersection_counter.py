@@ -114,6 +114,10 @@ class IntersectionTrafficCounter:
         # 所有历史事件，如果你不需要长期保存，可以不用这个
         self.all_events: List[CrossingEvent] = []
 
+        # 计数器首次和末次 update 的视频/系统时间戳，用于判断数据积累时长
+        self.first_update_ts: float | None = None
+        self.last_update_ts: float = 0.0
+
     def update(
         self,
         detections: List[Detection],
@@ -132,6 +136,11 @@ class IntersectionTrafficCounter:
         返回：
             本帧新发生的越线事件列表。
         """
+
+        # 记录计数器运行时长
+        if self.first_update_ts is None:
+            self.first_update_ts = timestamp
+        self.last_update_ts = timestamp
 
         # 1. 用当前帧 detections 构造 now_detections
         self.now_detections.clear()
@@ -240,6 +249,27 @@ class IntersectionTrafficCounter:
             recent_counts[event.group] += 1
 
         return recent_counts
+
+    def get_data_span_seconds(self) -> float:
+        """
+        返回从首次越线事件到最近一次越线事件的时间跨度（秒）。
+        若无任何越线事件则返回 0.0。
+        """
+        if not self.all_events:
+            return 0.0
+        return self.all_events[-1].timestamp - self.all_events[0].timestamp
+
+    def is_data_ready(self) -> bool:
+        """
+        判断计数器是否已累积满 event_keep_seconds 的数据。
+
+        用计数器首次 update 到末次 update 的时间跨度判断，
+        而非 recent_events 内部事件跨度（后者因滑动窗口裁剪边界问题，
+        几乎永远达不到 event_keep_seconds）。
+        """
+        if self.first_update_ts is None:
+            return False
+        return (self.last_update_ts - self.first_update_ts) >= self.event_keep_seconds
 
     def reset_counts(self) -> None:
         """

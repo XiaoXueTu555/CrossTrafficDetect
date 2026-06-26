@@ -1,5 +1,9 @@
 # main.py
 
+import logging
+import threading
+import time
+
 import cv2
 from ultralytics import YOLO
 
@@ -8,6 +12,12 @@ from detection import Detection
 from counting_line import CountingLine
 from intersection_counter import IntersectionTrafficCounter
 from drawer import draw_all
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
 
 
 def build_counting_lines():
@@ -93,6 +103,130 @@ def parse_yolo_result_to_detections(result, roi_offset=None):
     return detections
 
 
+def timing_decision_thread(traffic_counter, stop_event):
+    """
+    配时决策后台线程。
+
+    每秒查询红绿灯设备影子，判断下发窗口，
+    调用 Webster 公式计算动态配时方案并下发。
+
+    参数：
+        traffic_counter: IntersectionTrafficCounter 实例，
+                         用于读取最近 120s 车流量。
+        stop_event:      threading.Event，主线程退出时通知本线程停止。
+    """
+    logger = logging.getLogger("timing")
+
+    try:
+        from iot_client import IotClient
+        from webster import webster_calculate
+
+        iot_client = IotClient()
+    except Exception as e:
+        logger.error("配时线程初始化失败: %s", e)
+        return
+
+    last_dispatched_cycle_id = -1
+
+    logger.info("配时决策线程已启动")
+
+    while not stop_event.is_set():
+        try:
+            shadow = iot_client.get_shadow()
+
+            if shadow is None:
+                logger.debug("设备影子查询失败，跳过本轮")
+                time.sleep(config.TIMING_CHECK_INTERVAL)
+                continue
+
+            current_cycle_id = shadow.get("current_cycle_id")
+            phase_remaining = shadow.get("phase_remaining")
+            current_phase = shadow.get("current_phase")
+            run_mode = shadow.get("run_mode")
+
+            if current_cycle_id is None or phase_remaining is None:
+                logger.debug("影子数据不完整，跳过本轮")
+                time.sleep(config.TIMING_CHECK_INTERVAL)
+                continue
+
+            # 检测到新的信号周期时，重置已下发标记，允许本轮重新配时
+            if current_cycle_id != last_dispatched_cycle_id:
+                last_dispatched_cycle_id = -1
+
+            # 数据预热未完成时跳过下发
+            if not traffic_counter.is_data_ready():
+                logger.debug("数据预热中，跳过下发")
+                time.sleep(config.TIMING_CHECK_INTERVAL)
+                continue
+
+            if (
+                config.TIMING_DISPATCH_MIN_REMAINING
+                <= phase_remaining
+                <= config.TIMING_DISPATCH_MAX_REMAINING
+                and current_cycle_id != last_dispatched_cycle_id
+                and current_phase == config.TIMING_DISPATCH_PHASE
+            ):
+                recent_counts = traffic_counter.get_recent_counts()
+                q_ns = recent_counts.get("north_south", 0) / config.EVENT_KEEP_SECONDS * 3600.0
+                q_ew = recent_counts.get("east_west", 0) / config.EVENT_KEEP_SECONDS * 3600.0
+
+                result = webster_calculate(
+                    q_ns=q_ns,
+                    q_ew=q_ew,
+                    s_ns=config.SATURATION_FLOW_NS,
+                    s_ew=config.SATURATION_FLOW_EW,
+                    L=config.LOSS_TIME,
+                )
+
+                if result is None:
+                    logger.info(
+                        "过饱和: q_ns=%.0f, q_ew=%.0f, Y>=1, 维持当前配时",
+                        q_ns,
+                        q_ew,
+                    )
+                    # 过饱和也标记本轮已处理，避免窗口期内重复计算
+                    last_dispatched_cycle_id = current_cycle_id
+                else:
+                    green_ns = int(result["green_ns"])
+                    green_ew = int(result["green_ew"])
+
+                    logger.info(
+                        "下发配时: cycle_id=%s, NS_GREEN=%ss, EW_GREEN=%ss "
+                        "(q_ns=%.0f, q_ew=%.0f, 周期=%.1fs)",
+                        current_cycle_id,
+                        green_ns,
+                        green_ew,
+                        q_ns,
+                        q_ew,
+                        result["cycle_length"],
+                    )
+
+                    iot_client.send_set_cycle(
+                        cycle_id=current_cycle_id,
+                        phase1="NS_GREEN",
+                        duration1=green_ns,
+                        phase2="EW_GREEN",
+                        duration2=green_ew,
+                    )
+
+                    last_dispatched_cycle_id = current_cycle_id
+            else:
+                logger.debug(
+                    "不满足下发条件: cycle_id=%s, phase=%s, remaining=%s, last_dispatched=%s",
+                    current_cycle_id,
+                    current_phase,
+                    phase_remaining,
+                    last_dispatched_cycle_id,
+                )
+
+        except Exception as e:
+            logger.warning("配时线程异常: %s", e)
+
+        time.sleep(config.TIMING_CHECK_INTERVAL)
+
+    logger.info("配时决策线程已退出")
+
+
 def main():
     """
     主程序入口。
@@ -164,6 +298,18 @@ def main():
         line_tolerance=config.LINE_TOLERANCE,
     )
 
+    stop_event = threading.Event()
+    timing_thread = None
+
+    if config.ENABLE_WEBSTER_TIMING:
+        timing_thread = threading.Thread(
+            target=timing_decision_thread,
+            args=(traffic_counter, stop_event),
+            daemon=True,
+            name="timing_decision",
+        )
+        timing_thread.start()
+
     if config.SHOW_WINDOW:
         cv2.namedWindow(config.WINDOW_NAME, cv2.WINDOW_NORMAL)
         cv2.resizeWindow(config.WINDOW_NAME, frame_width, frame_height)
@@ -176,23 +322,35 @@ def main():
     frame_index = 0
 
     if config.BENCHMARK_TOTAL_TIME:
-        import time
-        total_start_time = time.time()
+        import time as time_module
+        total_start_time = time_module.time()
+        t_read = 0.0
+        t_track = 0.0
+        t_parse = 0.0
+        t_draw = 0.0
+        t_other = 0.0
 
     while cap.isOpened():
+        if config.BENCHMARK_TOTAL_TIME:
+            t0 = time.time()
+
         success, frame = cap.read()
 
         if not success:
             break
 
+        if config.BENCHMARK_TOTAL_TIME:
+            t1 = time.time()
+
         frame_index += 1
 
-        # 当前视频时间戳，单位秒
-        timestamp = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
-
-        # 如果 CAP_PROP_POS_MSEC 获取失败，可以用帧号估算
-        if timestamp <= 0:
-            timestamp = frame_index / fps
+        # 根据数据源模式选择时间戳
+        if config.DATA_SOURCE == "camera":
+            timestamp = time.time()
+        else:
+            timestamp = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
+            if timestamp <= 0:
+                timestamp = frame_index / fps
 
         # 如果配置了 ROI，裁剪帧后送入 YOLO
         if roi_rect is not None:
@@ -211,6 +369,9 @@ def main():
 
         result = results[0]
 
+        if config.BENCHMARK_TOTAL_TIME:
+            t2 = time.time()
+
         # 转换 YOLO 结果为 Detection 列表（坐标已映射回原图）
         detections = parse_yolo_result_to_detections(result, roi_offset=roi_offset)
 
@@ -219,6 +380,9 @@ def main():
             detections=detections,
             timestamp=timestamp,
         )
+
+        if config.BENCHMARK_TOTAL_TIME:
+            t3 = time.time()
 
         # 如果本帧发生了越线事件，在控制台打印
         for event in new_events:
@@ -229,6 +393,13 @@ def main():
                 f"group={event.group}, "
                 f"center={event.center}"
             )
+
+        if config.BENCHMARK_TOTAL_TIME:
+            t4 = time.time()
+            t_read += t1 - t0
+            t_track += t2 - t1
+            t_parse += t3 - t2
+            t_other += t4 - t3
 
         # 只在需要显示或保存时才做绘制
         need_visualize = config.SHOW_WINDOW or config.SAVE_VIDEO
@@ -261,15 +432,13 @@ def main():
                 event_keep_seconds=config.EVENT_KEEP_SECONDS,
             )
 
-            # 显示画面
             if config.SHOW_WINDOW:
                 cv2.imshow(config.WINDOW_NAME, annotated_frame)
 
-            # 保存视频
             if out is not None:
                 out.write(annotated_frame)
 
-        # 按键处理（只在显示窗口时才有意义）
+        # 按键处理
         if config.SHOW_WINDOW:
             key = cv2.waitKey(1) & 0xFF
 
@@ -287,6 +456,14 @@ def main():
                 print("最近计数:", traffic_counter.get_recent_counts())
                 print("最近事件数量:", len(traffic_counter.get_recent_events()))
 
+        if config.BENCHMARK_TOTAL_TIME:
+            t_draw += time.time() - t4
+
+    stop_event.set()
+
+    if timing_thread is not None:
+        timing_thread.join(timeout=3.0)
+
     cap.release()
 
     if out is not None:
@@ -298,6 +475,11 @@ def main():
     if config.BENCHMARK_TOTAL_TIME:
         total_elapsed = time.time() - total_start_time
         print(f"总耗时: {total_elapsed:.2f}s, 共 {frame_index} 帧, 平均 {frame_index / total_elapsed:.1f} FPS")
+        print(f"  视频读取: {t_read:.2f}s ({t_read/total_elapsed*100:.1f}%)")
+        print(f"  YOLO推理: {t_track:.2f}s ({t_track/total_elapsed*100:.1f}%)")
+        print(f"  解析计数: {t_parse:.2f}s ({t_parse/total_elapsed*100:.1f}%)")
+        print(f"  绘图显示: {t_draw:.2f}s ({t_draw/total_elapsed*100:.1f}%)")
+        print(f"  其他开销: {t_other:.2f}s ({t_other/total_elapsed*100:.1f}%)")
 
     print("处理完成")
     print("最终累计计数:", traffic_counter.get_total_counts())
