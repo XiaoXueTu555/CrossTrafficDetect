@@ -6,4 +6,11 @@
 *.iml
 out
 gen
+
+# ENV
 .env
+.codeartsdoer
+
+# Model
+model/*
+!model/best.pt

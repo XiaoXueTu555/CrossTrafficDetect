@@ -151,15 +151,15 @@ COUNTING_LINES = [
     {
         "line_id": "east_to_west",
         "name": "东往西",
-        "start": (796, 555),
-        "end": (903, 645),
+        "start": (814, 673),
+        "end": (717, 578),
         "group": "east_west",
     },
     {
         "line_id": "west_to_east",
         "name": "西往东",
-        "start": (1249, 447),
-        "end": (1370, 525),
+        "start": (1299, 424),
+        "end": (1472, 530),
         "group": "east_west",
     },
 ]
