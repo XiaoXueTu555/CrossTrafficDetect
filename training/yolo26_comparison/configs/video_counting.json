@@ -1,0 +1,64 @@
+{
+  "EVENT_KEEP_SECONDS": 120.0,
+  "LINE_TOLERANCE": 50,
+  "ROI": [
+    639,
+    263,
+    1500,
+    850
+  ],
+  "COUNTING_LINES": [
+    {
+      "line_id": "north_to_south",
+      "name": "北往南",
+      "start": [
+        1257,
+        634
+      ],
+      "end": [
+        1084,
+        755
+      ],
+      "group": "north_south"
+    },
+    {
+      "line_id": "south_to_north",
+      "name": "南往北",
+      "start": [
+        1081,
+        384
+      ],
+      "end": [
+        953,
+        454
+      ],
+      "group": "north_south"
+    },
+    {
+      "line_id": "east_to_west",
+      "name": "东往西",
+      "start": [
+        814,
+        673
+      ],
+      "end": [
+        717,
+        578
+      ],
+      "group": "east_west"
+    },
+    {
+      "line_id": "west_to_east",
+      "name": "西往东",
+      "start": [
+        1299,
+        424
+      ],
+      "end": [
+        1472,
+        530
+      ],
+      "group": "east_west"
+    }
+  ]
+}

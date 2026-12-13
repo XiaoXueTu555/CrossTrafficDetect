@@ -1,0 +1,55 @@
+{
+  "model": "official_x",
+  "precision": "FP32",
+  "input_imgsz": [
+    640,
+    864
+  ],
+  "rect": true,
+  "roi": [
+    639,
+    263,
+    1500,
+    850
+  ],
+  "batch": 1,
+  "tracker": "BoT-SORT",
+  "frames_per_round": 240,
+  "rounds": [
+    {
+      "repeat": 0,
+      "mean_ms": 38.844900416552264,
+      "median_ms": 38.40730000047188,
+      "p95_ms": 41.022230001181015,
+      "fps": 25.743404907118475,
+      "counts": {
+        "north_south": 0,
+        "east_west": 7
+      }
+    },
+    {
+      "repeat": 1,
+      "mean_ms": 38.110522083222044,
+      "median_ms": 37.90659999867785,
+      "p95_ms": 39.51015999937226,
+      "fps": 26.239472600671736,
+      "counts": {
+        "north_south": 0,
+        "east_west": 7
+      }
+    }
+  ],
+  "overall": {
+    "mean_ms": 38.47771124988716,
+    "median_ms": 38.12234999895736,
+    "p95_ms": 40.444475001822866,
+    "fps": 25.989071790306465
+  },
+  "peak_cuda_allocated_bytes": 444058624,
+  "counts_round0": {
+    "north_south": 0,
+    "east_west": 7
+  },
+  "scope": "Video decode + ROI + PyTorch detection + BoT-SORT + CPU box transfer + existing line counter; CUDA synchronized. No display, encode, network, or signal-control thread.",
+  "count_accuracy": "Not measured: no human crossing-event ground truth. Counts are outputs, not accuracy."
+}

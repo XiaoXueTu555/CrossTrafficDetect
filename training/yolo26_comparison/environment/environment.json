@@ -1,0 +1,11 @@
+{
+  "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\xiaoxuetu\\Miniconda3\\envs\\yolo_dev\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "pytorch": "2.12.0+cu130",
+  "cuda_runtime": "13.0",
+  "ultralytics": "8.4.67",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "gpu_memory_bytes": 8546484224,
+  "nvidia_smi": "Tue Oct 20 17:28:16 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 582.05                 Driver Version: 582.05         CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5070 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |\n| N/A   55C    P0             13W /   40W |       0MiB /   8151MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+}

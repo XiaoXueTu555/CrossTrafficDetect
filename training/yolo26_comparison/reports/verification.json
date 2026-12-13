@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "class_filter_and_mapping": "passed",
+  "metric_space_replay": [
+    {
+      "model": "official_n",
+      "replayed_map50": 0.6388334725675449,
+      "replayed_map50_95": 0.2902091196214208,
+      "fixed_counts_match": true
+    },
+    {
+      "model": "finetuned_n",
+      "replayed_map50": 0.9702696589792137,
+      "replayed_map50_95": 0.48737338332647806,
+      "fixed_counts_match": true
+    },
+    {
+      "model": "official_x",
+      "replayed_map50": 0.8955390232761726,
+      "replayed_map50_95": 0.46401773710186855,
+      "fixed_counts_match": true
+    },
+    {
+      "model": "finetuned_x",
+      "replayed_map50": 0.9614866172837518,
+      "replayed_map50_95": 0.44789373091384627,
+      "fixed_counts_match": true
+    }
+  ],
+  "training_artifacts": [
+    {
+      "scale": "n",
+      "history_epochs": 51,
+      "classes": {
+        "0": "item"
+      },
+      "periodic_checkpoint_optimizer_present": true
+    },
+    {
+      "scale": "x",
+      "history_epochs": 31,
+      "classes": {
+        "0": "item"
+      },
+      "periodic_checkpoint_optimizer_present": true
+    }
+  ],
+  "official_weight_hashes": "passed",
+  "test_split": "44 unique images / 1895 labels"
+}

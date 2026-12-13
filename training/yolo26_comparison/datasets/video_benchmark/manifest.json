@@ -1,0 +1,15 @@
+{
+  "source_video": "E:\\video\\FFactory\\Embedded Net DVR_218.22.27.78_20_20161011071726_20161011075238_1477317081790.mp4",
+  "source_sha256": "8085da4c18baa39145c46afbc0d445deef8d18e2218b4714d3c8bf372ac889b2",
+  "source_total_frames": 52801,
+  "start_frame_zero_based": 50000,
+  "frames": 240,
+  "fps": 25.0,
+  "source_start_seconds": 2000.0,
+  "width": 1920,
+  "height": 1080,
+  "clip_sha256": "0693a76dec0eb94da580a86b6cda6bc8b2fda816a183022db356b0e895f76512",
+  "codec": "mp4v",
+  "purpose": "Real continuous clip for speed and output inspection; no crossing-count ground truth.",
+  "relation_to_annotations": "Same camera/source named in extract_frames.py; source-to-annotation timestamps have not been independently verified."
+}

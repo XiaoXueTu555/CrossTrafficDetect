@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "image_hashes": true,
+  "label_hashes": true,
+  "valid_boxes": true,
+  "split_image_disjoint": true,
+  "export_group_disjoint": true,
+  "missing_annotations_excluded": 2
+}

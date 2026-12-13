@@ -1,0 +1,12 @@
+# Keep large reproducibility artifacts on disk, outside normal source commits.
+datasets/raw/
+datasets/vehicle_temporal/images/
+datasets/vehicle_temporal/labels/
+pretrained/*.pt
+runs/
+environment/ultralytics_config/
+__pycache__/
+*.cache
+*.zip
+archives/
+environment/repro_env/

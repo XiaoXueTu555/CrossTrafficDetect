@@ -1,0 +1,93 @@
+{
+  "precision": "FP32",
+  "batch": 1,
+  "input_tensor_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "warmup_calls": 20,
+  "api_samples": 132,
+  "forward_samples": 150,
+  "api": {
+    "mean_ms": 22.63080719709857,
+    "median_ms": 22.558474999641476,
+    "p95_ms": 23.261300000012852,
+    "fps": 44.187553333413895
+  },
+  "forward_cuda": {
+    "mean_ms": 20.208889230092367,
+    "median_ms": 20.189175605773926,
+    "p95_ms": 20.545402193069457,
+    "fps": 49.48317488478952
+  },
+  "peak_cuda_allocated_bytes": 404811776,
+  "peak_cuda_reserved_bytes": 494927872,
+  "fused_parameters": 55725948,
+  "api_scope": "Preloaded CPU BGR image -> preprocess/H2D -> PyTorch forward -> postprocess -> CPU boxes; CUDA synchronized. Excludes disk decode.",
+  "forward_scope": "Fused end-to-end YOLO26 tensor forward on CUDA, including model built-in top-k. Excludes H2D/preprocess/CPU boxes.",
+  "recheck_trials": [
+    {
+      "precision": "FP32",
+      "batch": 1,
+      "input_tensor_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "warmup_calls": 20,
+      "api_samples": 132,
+      "forward_samples": 150,
+      "api": {
+        "mean_ms": 22.539910606390162,
+        "median_ms": 22.439799999119714,
+        "p95_ms": 23.216609999872162,
+        "fps": 44.36574827038115
+      },
+      "forward_cuda": {
+        "mean_ms": 20.15772205352783,
+        "median_ms": 20.113167762756348,
+        "p95_ms": 20.52118835449219,
+        "fps": 49.60878006674314
+      },
+      "peak_cuda_allocated_bytes": 404811776,
+      "peak_cuda_reserved_bytes": 494927872,
+      "fused_parameters": 55725948,
+      "api_scope": "Preloaded CPU BGR image -> preprocess/H2D -> PyTorch forward -> postprocess -> CPU boxes; CUDA synchronized. Excludes disk decode.",
+      "forward_scope": "Fused end-to-end YOLO26 tensor forward on CUDA, including model built-in top-k. Excludes H2D/preprocess/CPU boxes."
+    },
+    {
+      "precision": "FP32",
+      "batch": 1,
+      "input_tensor_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "warmup_calls": 20,
+      "api_samples": 132,
+      "forward_samples": 150,
+      "api": {
+        "mean_ms": 22.72170378780698,
+        "median_ms": 22.677150000163238,
+        "p95_ms": 23.305990000153542,
+        "fps": 44.01078410927196
+      },
+      "forward_cuda": {
+        "mean_ms": 20.2600564066569,
+        "median_ms": 20.265183448791504,
+        "p95_ms": 20.569616031646728,
+        "fps": 49.358204139620625
+      },
+      "peak_cuda_allocated_bytes": 404811776,
+      "peak_cuda_reserved_bytes": 494927872,
+      "fused_parameters": 55725948,
+      "api_scope": "Preloaded CPU BGR image -> preprocess/H2D -> PyTorch forward -> postprocess -> CPU boxes; CUDA synchronized. Excludes disk decode.",
+      "forward_scope": "Fused end-to-end YOLO26 tensor forward on CUDA, including model built-in top-k. Excludes H2D/preprocess/CPU boxes."
+    }
+  ],
+  "aggregation": "Mean of two complete independent timing trials, each 132 API calls and 150 forward calls. Initial anomalous run retained in initial_timing_run/."
+}

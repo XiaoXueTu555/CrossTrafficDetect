@@ -1,0 +1,31 @@
+{
+  "model": "finetuned_x",
+  "weights": "runs\\train\\yolo26x_finetuned\\weights\\best.pt",
+  "weights_sha256": "ebb09016585fcee009ebdfb835220c5685f5cec5cbe3392de4972b3d308a2dd8",
+  "model_size_bytes": 118294565,
+  "precision_best_f1": 0.9401536584813676,
+  "recall_best_f1": 0.9514511873350924,
+  "map50": 0.9614866172837518,
+  "map50_95": 0.44789373091384627,
+  "fixed_conf025_iou050": {
+    "tp": 1827,
+    "fp": 158,
+    "fn": 68,
+    "precision": 0.9204030226700252,
+    "recall": 0.9641160949868074
+  },
+  "ultralytics_speed_ms": {
+    "preprocess": 0.3328795454019035,
+    "inference": 21.45633863628146,
+    "loss": 0.009561363433683504,
+    "postprocess": 0.7951022727700712
+  },
+  "prediction_class_ids_before_mapping": [
+    0
+  ],
+  "evaluation_precision": "FP32",
+  "batch": 1,
+  "imgsz": 640,
+  "test_images": 44,
+  "test_boxes": 1895
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": 1.88,
+    "track_id": 28,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1354,
+      457
+    ]
+  },
+  {
+    "timestamp": 2.2,
+    "track_id": 3,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1323,
+      437
+    ]
+  },
+  {
+    "timestamp": 2.24,
+    "track_id": 12,
+    "class_id": 0,
+    "line_id": "east_to_west",
+    "line_name": "东往西",
+    "group": "east_west",
+    "center": [
+      802,
+      662
+    ]
+  },
+  {
+    "timestamp": 3.28,
+    "track_id": 25,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1399,
+      484
+    ]
+  },
+  {
+    "timestamp": 3.88,
+    "track_id": 53,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1353,
+      455
+    ]
+  },
+  {
+    "timestamp": 3.96,
+    "track_id": 47,
+    "class_id": 0,
+    "line_id": "east_to_west",
+    "line_name": "东往西",
+    "group": "east_west",
+    "center": [
+      792,
+      657
+    ]
+  },
+  {
+    "timestamp": 6.92,
+    "track_id": 11,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1332,
+      442
+    ]
+  },
+  {
+    "timestamp": 6.96,
+    "track_id": 84,
+    "class_id": 0,
+    "line_id": "east_to_west",
+    "line_name": "东往西",
+    "group": "east_west",
+    "center": [
+      761,
+      623
+    ]
+  },
+  {
+    "timestamp": 7.36,
+    "track_id": 46,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1352,
+      455
+    ]
+  },
+  {
+    "timestamp": 9.24,
+    "track_id": 54,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1402,
+      487
+    ]
+  }
+]

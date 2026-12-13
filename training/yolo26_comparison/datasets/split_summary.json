@@ -1,0 +1,51 @@
+{
+  "train": {
+    "images": 218,
+    "boxes": 4716,
+    "frame_range": [
+      1,
+      400
+    ]
+  },
+  "val": {
+    "images": 45,
+    "boxes": 810,
+    "frame_range": [
+      433,
+      600
+    ]
+  },
+  "test": {
+    "images": 44,
+    "boxes": 1895,
+    "frame_range": [
+      823,
+      2096
+    ]
+  },
+  "embargo": {
+    "images": 10,
+    "boxes": 372,
+    "frame_range": [
+      401,
+      422
+    ]
+  },
+  "policy": {
+    "train": "sequence <=400",
+    "val": "426 <= sequence <=600",
+    "test": "sequence >=823",
+    "embargo": "401..425; excluded from fitting and evaluation",
+    "class_mapping": "original ID 2 and export ID 0 -> vehicle ID 0; COCO baseline car/bus/truck IDs 2/5/7 -> vehicle ID 0",
+    "limitations": "Single camera. Sequence numbers imply temporal ordering, not independently verified video identity or timestamps.",
+    "quarantine": "Two empty labels visibly contain vehicles; excluded. See reports/audit/empty_labels.jpg."
+  },
+  "quarantine": {
+    "images": 2,
+    "boxes": 0,
+    "frame_range": [
+      133,
+      134
+    ]
+  }
+}

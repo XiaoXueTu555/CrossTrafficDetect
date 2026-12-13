@@ -1,0 +1,702 @@
+[
+  {
+    "mae": 0.4599609375,
+    "a": "9ff90d5d-frame_000525.jpg",
+    "b": "93dda61a-frame_000526.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5016276240348816,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "4d889adb-frame_000344.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5169270634651184,
+    "a": "3f15cad5-frame_000527.jpg",
+    "b": "21571183-frame_000528.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5335286259651184,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "c69e0873-frame_000033.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5367838740348816,
+    "a": "7b6533e5-frame_000347.jpg",
+    "b": "18395d20-frame_000348.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5384114384651184,
+    "a": "457c5b29-frame_000345.jpg",
+    "b": "266d2819-frame_000346.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5944010615348816,
+    "a": "ee69b931-frame_000042.jpg",
+    "b": "43626797-frame_000041.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.5963541865348816,
+    "a": "7e445444-frame_000032.jpg",
+    "b": "44514627-frame_000031.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6015625,
+    "a": "60b0bc47-frame_000124.jpg",
+    "b": "16acbbd3-frame_000123.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6533203125,
+    "a": "fc55bf48-frame_000407.jpg",
+    "b": "9c93ae7e-frame_000408.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6611328125,
+    "a": "ca0c01c4-frame_000035.jpg",
+    "b": "62e23a10-frame_000036.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6676432490348816,
+    "a": "cc9fe33f-frame_000040.jpg",
+    "b": "349b7510-frame_000039.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6790364384651184,
+    "a": "b5eeaed1-frame_000001.jpg",
+    "b": "79c59b7e-frame_000002.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.6979166865348816,
+    "a": "a3e85ba1-frame_000043.jpg",
+    "b": "1638dee6-frame_000044.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.7001953125,
+    "a": "d4d44a0b-frame_000037.jpg",
+    "b": "957f5dab-frame_000038.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.72265625,
+    "a": "a4c9b189-frame_000029.jpg",
+    "b": "a4795b29-frame_000030.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.7262369990348816,
+    "a": "5f252b5b-frame_000405.jpg",
+    "b": "313f8fe6-frame_000406.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.7369791865348816,
+    "a": "93dda61a-frame_000526.jpg",
+    "b": "3f15cad5-frame_000527.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.7779948115348816,
+    "a": "7b6533e5-frame_000347.jpg",
+    "b": "266d2819-frame_000346.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.7786458134651184,
+    "a": "4d889adb-frame_000344.jpg",
+    "b": "457c5b29-frame_000345.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8076171875,
+    "a": "7e951099-frame_000404.jpg",
+    "b": "4c193d28-frame_000403.jpg",
+    "same_export": true,
+    "same_split": false
+  },
+  {
+    "mae": 0.8118489384651184,
+    "a": "fc08d0b7-frame_000104.jpg",
+    "b": "56477630-frame_000103.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8225911259651184,
+    "a": "9ff90d5d-frame_000525.jpg",
+    "b": "3f15cad5-frame_000527.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.828125,
+    "a": "8cacc10f-frame_000341.jpg",
+    "b": "0f89128b-frame_000342.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8291015625,
+    "a": "f387add7-frame_000523.jpg",
+    "b": "0066d0be-frame_000524.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8359375,
+    "a": "6a007e65-frame_000028.jpg",
+    "b": "15079477-frame_000027.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8372395634651184,
+    "a": "c69e0873-frame_000033.jpg",
+    "b": "7e445444-frame_000032.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8385416865348816,
+    "a": "93dda61a-frame_000526.jpg",
+    "b": "21571183-frame_000528.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.85546875,
+    "a": "7b6533e5-frame_000347.jpg",
+    "b": "457c5b29-frame_000345.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8610026240348816,
+    "a": "9ff90d5d-frame_000525.jpg",
+    "b": "0066d0be-frame_000524.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8626301884651184,
+    "a": "f073287f-frame_000310.jpg",
+    "b": "d844a5c1-frame_000309.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.876953125,
+    "a": "4d889adb-frame_000344.jpg",
+    "b": "266d2819-frame_000346.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8818359375,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "457c5b29-frame_000345.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8821614384651184,
+    "a": "ab45065c-frame_000312.jpg",
+    "b": "254add50-frame_000311.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8922526240348816,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "ca0c01c4-frame_000035.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.8990885615348816,
+    "a": "93dda61a-frame_000526.jpg",
+    "b": "0066d0be-frame_000524.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9026692509651184,
+    "a": "9ff90d5d-frame_000525.jpg",
+    "b": "21571183-frame_000528.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9313151240348816,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "7e445444-frame_000032.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9319661259651184,
+    "a": "65b23188-frame_000349.jpg",
+    "b": "18395d20-frame_000348.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9322916865348816,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "0f89128b-frame_000342.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9368489384651184,
+    "a": "ee69b931-frame_000042.jpg",
+    "b": "a3e85ba1-frame_000043.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9417317509651184,
+    "a": "266d2819-frame_000346.jpg",
+    "b": "18395d20-frame_000348.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9488932490348816,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "266d2819-frame_000346.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.94921875,
+    "a": "e21726ce-frame_000066.jpg",
+    "b": "80d5f625-frame_000065.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9524739384651184,
+    "a": "3f15cad5-frame_000527.jpg",
+    "b": "0066d0be-frame_000524.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9609375,
+    "a": "cb85a29b-frame_000409.jpg",
+    "b": "9c93ae7e-frame_000408.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9615885615348816,
+    "a": "a4795b29-frame_000030.jpg",
+    "b": "44514627-frame_000031.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9759114384651184,
+    "a": "d4d44a0b-frame_000037.jpg",
+    "b": "62e23a10-frame_000036.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9765625,
+    "a": "c69e0873-frame_000033.jpg",
+    "b": "44514627-frame_000031.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9772135615348816,
+    "a": "dd9a5158-frame_000402.jpg",
+    "b": "2bf97545-frame_000401.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9791666865348816,
+    "a": "957f5dab-frame_000038.jpg",
+    "b": "349b7510-frame_000039.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9830729365348816,
+    "a": "fc55bf48-frame_000407.jpg",
+    "b": "313f8fe6-frame_000406.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9837239384651184,
+    "a": "7b6533e5-frame_000347.jpg",
+    "b": "4d889adb-frame_000344.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9850260615348816,
+    "a": "ca0c01c4-frame_000035.jpg",
+    "b": "c69e0873-frame_000033.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9964192509651184,
+    "a": "b58bf3f5-frame_000340.jpg",
+    "b": "35b70f81-frame_000339.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9970703125,
+    "a": "4d889adb-frame_000344.jpg",
+    "b": "0f89128b-frame_000342.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.998046875,
+    "a": "b33ab880-frame_000338.jpg",
+    "b": "3a604ef1-frame_000337.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 0.9983723759651184,
+    "a": "457c5b29-frame_000345.jpg",
+    "b": "18395d20-frame_000348.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0045572519302368,
+    "a": "a4795b29-frame_000030.jpg",
+    "b": "7e445444-frame_000032.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0201822519302368,
+    "a": "60b0bc47-frame_000124.jpg",
+    "b": "1828c786-frame_000122.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0224609375,
+    "a": "cc9fe33f-frame_000040.jpg",
+    "b": "43626797-frame_000041.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0345052480697632,
+    "a": "21571183-frame_000528.jpg",
+    "b": "0066d0be-frame_000524.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.037109375,
+    "a": "c69e0873-frame_000033.jpg",
+    "b": "a4795b29-frame_000030.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0397135019302368,
+    "a": "1828c786-frame_000122.jpg",
+    "b": "02949f58-frame_000121.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0452474355697632,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "44514627-frame_000031.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0465494394302368,
+    "a": "257e5abf-frame_000522.jpg",
+    "b": "20ff1dd4-frame_000521.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0498046875,
+    "a": "756b80a9-frame_000307.jpg",
+    "b": "1d117fc4-frame_000308.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0524088144302368,
+    "a": "fc55bf48-frame_000407.jpg",
+    "b": "cb85a29b-frame_000409.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0550130605697632,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "7b6533e5-frame_000347.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0553385019302368,
+    "a": "a4c9b189-frame_000029.jpg",
+    "b": "6a007e65-frame_000028.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0598958730697632,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "62e23a10-frame_000036.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0804036855697632,
+    "a": "d4d44a0b-frame_000037.jpg",
+    "b": "ca0c01c4-frame_000035.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0934244394302368,
+    "a": "9c93ae7e-frame_000408.jpg",
+    "b": "313f8fe6-frame_000406.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0947265625,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "a4795b29-frame_000030.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.0983072519302368,
+    "a": "7b6533e5-frame_000347.jpg",
+    "b": "65b23188-frame_000349.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.099609375,
+    "a": "ca0c01c4-frame_000035.jpg",
+    "b": "7e445444-frame_000032.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1064453125,
+    "a": "4d889adb-frame_000344.jpg",
+    "b": "18395d20-frame_000348.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1087239980697632,
+    "a": "7b3263e9-frame_000105.jpg",
+    "b": "127a63b0-frame_000106.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1106771230697632,
+    "a": "b9fc059e-frame_000896.jpg",
+    "b": "7ddcb818-frame_000897.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1110025644302368,
+    "a": "457c5b29-frame_000345.jpg",
+    "b": "0f89128b-frame_000342.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.111328125,
+    "a": "c52d706d-frame_000343.jpg",
+    "b": "8cacc10f-frame_000341.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1126302480697632,
+    "a": "f387add7-frame_000523.jpg",
+    "b": "9ff90d5d-frame_000525.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1126302480697632,
+    "a": "f442ecee-frame_000497.jpg",
+    "b": "c01fd981-frame_000498.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1139322519302368,
+    "a": "7e951099-frame_000404.jpg",
+    "b": "5f252b5b-frame_000405.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1168619394302368,
+    "a": "7d1edb4c-frame_000519.jpg",
+    "b": "3e785990-frame_000520.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1236978769302368,
+    "a": "a4c9b189-frame_000029.jpg",
+    "b": "44514627-frame_000031.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1292318105697632,
+    "a": "c69e0873-frame_000033.jpg",
+    "b": "62e23a10-frame_000036.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1298828125,
+    "a": "f387add7-frame_000523.jpg",
+    "b": "93dda61a-frame_000526.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1328125,
+    "a": "a4c9b189-frame_000029.jpg",
+    "b": "7e445444-frame_000032.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1344400644302368,
+    "a": "b9e650ab-frame_000499.jpg",
+    "b": "6df6b57c-frame_000500.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1360677480697632,
+    "a": "c69e0873-frame_000033.jpg",
+    "b": "a4c9b189-frame_000029.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1363931894302368,
+    "a": "957f5dab-frame_000038.jpg",
+    "b": "62e23a10-frame_000036.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.14453125,
+    "a": "1828c786-frame_000122.jpg",
+    "b": "16acbbd3-frame_000123.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1451822519302368,
+    "a": "a4795b29-frame_000030.jpg",
+    "b": "6a007e65-frame_000028.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1458333730697632,
+    "a": "a3e85ba1-frame_000043.jpg",
+    "b": "43626797-frame_000041.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1513671875,
+    "a": "cc9fe33f-frame_000040.jpg",
+    "b": "957f5dab-frame_000038.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1539713144302368,
+    "a": "9ff90d5d-frame_000525.jpg",
+    "b": "257e5abf-frame_000522.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1552734375,
+    "a": "fad9dbbf-frame_000034.jpg",
+    "b": "a4c9b189-frame_000029.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.158203125,
+    "a": "93dda61a-frame_000526.jpg",
+    "b": "257e5abf-frame_000522.jpg",
+    "same_export": true,
+    "same_split": true
+  },
+  {
+    "mae": 1.1604818105697632,
+    "a": "f387add7-frame_000523.jpg",
+    "b": "3f15cad5-frame_000527.jpg",
+    "same_export": true,
+    "same_split": true
+  }
+]

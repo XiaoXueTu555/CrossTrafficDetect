@@ -1,0 +1,39 @@
+{
+  "images": 319,
+  "boxes": 7793,
+  "export_counts": {
+    "project-10-at-2026-06-17-12-12-bb25db93": 4,
+    "project-11-at-2026-06-17-12-12-11f7630f": 5,
+    "project-13-at-2026-06-17-12-13-9818663d": 8,
+    "project-15-at-2026-06-17-12-19-0417f878": 9,
+    "project-18-at-2026-06-17-12-22-e7cf4446": 10,
+    "project-2-at-2026-06-16-23-14-d9adb492": 61,
+    "project-22-at-2026-06-17-12-24-42b14e84": 8,
+    "project-3-at-2026-06-17-12-01-ca863c57": 58,
+    "project-4-at-2026-06-17-12-09-0a592221": 42,
+    "project-5-at-2026-06-17-12-10-01bce628": 59,
+    "project-6-at-2026-06-17-12-11-de385e0a": 22,
+    "project-7-at-2026-06-17-12-11-1161f13e": 33
+  },
+  "original_splits": {
+    "train": 223,
+    "val": 64,
+    "test": 32
+  },
+  "dimensions": {
+    "861x587": 319
+  },
+  "class_boxes": {
+    "2": 7793
+  },
+  "empty_labels": [
+    "4db7ffd0-frame_000133.jpg",
+    "9640dc51-frame_000134.jpg"
+  ],
+  "boxes_outside_image": 0,
+  "exact_duplicates": [],
+  "warnings": [
+    "Original data.yaml val points to images/train.",
+    "Export group is a proxy for source clip, not a verified video identifier."
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": 2.2,
+    "track_id": 7,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1323,
+      438
+    ]
+  },
+  {
+    "timestamp": 3.92,
+    "track_id": 1,
+    "class_id": 0,
+    "line_id": "east_to_west",
+    "line_name": "东往西",
+    "group": "east_west",
+    "center": [
+      794,
+      654
+    ]
+  },
+  {
+    "timestamp": 6.92,
+    "track_id": 425,
+    "class_id": 0,
+    "line_id": "east_to_west",
+    "line_name": "东往西",
+    "group": "east_west",
+    "center": [
+      764,
+      625
+    ]
+  },
+  {
+    "timestamp": 9.28,
+    "track_id": 521,
+    "class_id": 0,
+    "line_id": "west_to_east",
+    "line_name": "西往东",
+    "group": "east_west",
+    "center": [
+      1402,
+      487
+    ]
+  }
+]

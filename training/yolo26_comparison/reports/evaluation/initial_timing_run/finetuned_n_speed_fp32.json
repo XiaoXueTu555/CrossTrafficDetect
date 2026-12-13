@@ -1,0 +1,30 @@
+{
+  "precision": "FP32",
+  "batch": 1,
+  "input_tensor_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "warmup_calls": 20,
+  "api_samples": 132,
+  "forward_samples": 150,
+  "api": {
+    "mean_ms": 9.747779545388326,
+    "median_ms": 9.136200000284589,
+    "p95_ms": 12.116079999395879,
+    "fps": 102.5874657242428
+  },
+  "forward_cuda": {
+    "mean_ms": 16.674342775344847,
+    "median_ms": 17.425456047058105,
+    "p95_ms": 26.312443256378167,
+    "fps": 59.972378730190684
+  },
+  "peak_cuda_allocated_bytes": 68303360,
+  "peak_cuda_reserved_bytes": 92274688,
+  "fused_parameters": 0,
+  "api_scope": "Preloaded CPU BGR image -> preprocess/H2D -> PyTorch forward -> postprocess -> CPU boxes; CUDA synchronized. Excludes disk decode.",
+  "forward_scope": "Fused end-to-end YOLO26 tensor forward on CUDA, including model built-in top-k. Excludes H2D/preprocess/CPU boxes."
+}

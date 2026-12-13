@@ -1,0 +1,22 @@
+[
+  {
+    "scale": "n",
+    "epochs_completed": 51,
+    "best_epoch": 26,
+    "validation_mAP50": 0.98393,
+    "validation_mAP50_95": 0.53561,
+    "elapsed_seconds": 287.3940817999992,
+    "batch": 16,
+    "peak_cuda_allocated_bytes": 2766489600
+  },
+  {
+    "scale": "x",
+    "epochs_completed": 31,
+    "best_epoch": 6,
+    "validation_mAP50": 0.98496,
+    "validation_mAP50_95": 0.52963,
+    "elapsed_seconds": 590.0083805999984,
+    "batch": 4,
+    "peak_cuda_allocated_bytes": 5413145088
+  }
+]
