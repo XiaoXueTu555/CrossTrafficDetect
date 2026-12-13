@@ -66,7 +66,7 @@ WINDOW_NAME = "Intersection Traffic Counter"
 SHOW_WINDOW = True
 
 # 是否保存输出视频
-SAVE_VIDEO = False
+SAVE_VIDEO = True
 
 # 是否在控制台显示 YOLO 每帧推理信息
 SHOW_INFERENCE_INFO = False
